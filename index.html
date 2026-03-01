@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tele-Edukasi ARBs</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="min-h-screen bg-slate-50 text-slate-900">
+
+
+  <style>
+
+  /* Card Style */
+  .card {
+  background-color: #ffffff;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+  }
+
+  .card h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #333;
+  }
+
+  .card p {
+  margin-top: 10px;
+  color: #555;
+  }
+
+  .card a {
+  margin-top: 20px;
+  padding: 10px 15px;
+  font-weight: 600;
+  text-decoration: none;
+  color: white;
+  background-color: #007bff;
+  border-radius: 8px;
+  display: inline-block;
+  }
+
+  .card a:hover {
+  background-color: #0056b3;
+  }
+
+  .image-list {
+  display: flex;
+  flex-wrap: wrap; /* Allows items to wrap */
+  gap: 20px; /* Space between items */
+  }
+
+  .image-list li {
+  display: flex;
+  flex-direction: column; /* Column layout: image above text */
+  align-items: center;
+  gap: 10px;
+  width: 120px; /* Adjust width for each item */
+  transition: transform 0.3s ease-in-out;
+  }
+
+  .image-list li:hover {
+  transform: scale(1.1); /* Zoom effect */
+  }
+
+  /* Larger image size */
+  .image-list img {
+  width: 100px; /* Adjust image width */
+  height: 100px; /* Adjust image height */
+  transition: transform 0.3s ease;
+  }
+
+  /* Rotate image when hovered */
+  .image-list img:hover {
+  transform: rotate(15deg);
+  }
+
+  /* Text styling */
+  .image-list span {
+  font-size: 1rem; /* Adjust text size */
+  text-align: center;
+  color: #333; /* Text color */
+  }
+
+    /* Splash Screen */
+    .splash-screen {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: #050a1a;
+    z-index: 9999;
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  @keyframes fadeInLogo {
+    0% { opacity: 0; transform: scale(0.5); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+
+    .splash-card {
+    text-align: center;
+    padding: 20px;
+    border-radius: 10px;
+    background-color: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+    animation: fadeInLogo 1.5s ease-out forwards;
+  }
+
+    .splash-logo {
+    width: 100px;
+    height: auto;
+    animation: fadeInLogo 1.5s ease-out forwards;
+  }
+
+    /* When splash screen is hidden */
+    .splash-screen.hide {
+    animation: fadeOutLogo 0.5s ease-in forwards;
+    pointer-events: none;
+  }
+
+  /* Fade-out animation */
+  @keyframes fadeOutLogo {
+    0% { opacity: 1; }
+    100% { opacity: 0; }
+  }  
+
+
+  @keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-50px); }
+  to { opacity: 1; transform: translateY(0); }
+  }
+    /* Fade up text */
+    @keyframes fadeUp {
+      0% { opacity: 0; transform: translateY(14px); filter: blur(6px); }
+      100% { opacity: 1; transform: translateY(0); filter: blur(0); }
+    }
+
+    /* Card muncul */
+    @keyframes popIn {
+      0% { opacity: 0; transform: translateY(18px) scale(0.97); filter: blur(10px); }
+      100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+    }
+
+    /* Floating halus */
+    @keyframes floaty {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .anim-fadeup { animation: fadeUp 900ms cubic-bezier(.2,.8,.2,1) both; }
+    .anim-popin { animation: popIn 900ms cubic-bezier(.2,.8,.2,1) both; }
+    .anim-float { animation: floaty 3s ease-in-out infinite; }
+
+    .delay-100 { animation-delay: 100ms; }
+    .delay-200 { animation-delay: 200ms; }
+    .delay-300 { animation-delay: 300ms; }
+    .delay-450 { animation-delay: 450ms; }
+    .delay-600 { animation-delay: 600ms; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .anim-fadeup, .anim-popin, .anim-float { animation: none !important; }
+    }
+  </style>
+
+</head>
+
+<body class="min-h-screen bg-slate-50 text-slate-900">
+  
+  <!-- Splash Screen -->
+  <div id="splash" class="splash-screen">
+    <div class="splash-card">
+      <img src="./logo.png" alt="Logo ARBs" class="splash-logo" />
+    </div>
+  </div>
+  
+  
+  <!-- Main App -->
+  <div id="app"></div>
+    
+    <p id="message" class="mt-4 text-lg"></p>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+
+</body>
+</html>
